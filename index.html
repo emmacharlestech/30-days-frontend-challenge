@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30 Days Frontend Challenge | Charles Kesena</title>
+  <meta name="description" content="My 30-day frontend development learning challenge: one HTML and CSS project every day.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --done: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 8px; line-height: 1.2; }
+    .intro { color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
+    .progress { margin-bottom: 36px; }
+    .progress p { margin: 0 0 8px; font-weight: 600; }
+    .bar { height: 10px; background: var(--card); border-radius: 999px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: var(--done); border-radius: 999px; }
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    li a, li .soon {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      height: 100%;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: inherit;
+    }
+    li a { border-color: rgba(34, 197, 94, 0.4); transition: transform 0.15s, border-color 0.15s; }
+    li a:hover, li a:focus-visible { transform: translateY(-3px); border-color: var(--accent); }
+    li a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .day { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--done); font-weight: 700; }
+    .title { font-weight: 600; }
+    .soon { opacity: 0.55; }
+    .soon .day { color: var(--muted); }
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>30 Days Frontend Challenge</h1>
+    <p class="intro">One small frontend project every day for 30 days, learning HTML and CSS by building. Click a day to open that project.</p>
+
+    <section class="progress" aria-label="Progress">
+      <p id="progress-text">Progress</p>
+      <div class="bar"><span id="progress-bar" style="width: 0%"></span></div>
+    </section>
+
+    <!-- To add a new day: copy one of the linked lines below and change the folder and title. -->
+    <ol id="days">
+      <li><a href="day-01/"><span class="day">Day 1</span><span class="title">About Me</span></a></li>
+      <li><a href="day-02/"><span class="day">Day 2</span><span class="title">My Favorite Things</span></a></li>
+      <li><a href="day-03/"><span class="day">Day 3</span><span class="title">My Website: Multiple Pages</span></a></li>
+      <li><a href="day-04/"><span class="day">Day 4</span><span class="title">My Media Page</span></a></li>
+      <li><a href="day-05/"><span class="day">Day 5</span><span class="title">Weekly Class Timetable</span></a></li>
+      <li><a href="day-06/"><span class="day">Day 6</span><span class="title">Student Registration Form</span></a></li>
+      <li><a href="day-07/"><span class="day">Day 7</span><span class="title">Media Page with Video</span></a></li>
+    </ol>
+
+    <footer>
+      <p>Built by Charles Kesena · <a href="https://github.com/emmacharlestech/30-days-frontend-challenge">View the code on GitHub</a></p>
+    </footer>
+  </main>
+
+  <script>
+    // Fills the list up to Day 30 with "coming soon" cards and updates the progress bar.
+    const TOTAL = 30;
+    const list = document.getElementById("days");
+    const done = list.children.length;
+    for (let n = done + 1; n <= TOTAL; n++) {
+      const li = document.createElement("li");
+      li.innerHTML = '<div class="soon"><span class="day">Day ' + n + '</span><span class="title">Coming soon</span></div>';
+      list.appendChild(li);
+    }
+    document.getElementById("progress-text").textContent = done + " of " + TOTAL + " days completed";
+    document.getElementById("progress-bar").style.width = Math.round((done / TOTAL) * 100) + "%";
+  </script>
+</body>
+</html>
